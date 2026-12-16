@@ -170,7 +170,7 @@ h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.08;letter-spacing:-.05em}
 .notice{display:none;margin-top:15px;padding:13px;border:1px solid #35e0d055;border-radius:12px;background:#35e0d00d;color:var(--muted);font-size:.9rem}
 .notice.show{display:block}
 
-/* Formulaire en six étapes */
+
 .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:22px 0}
 .step-label{padding:9px 5px;text-align:center;border:1px solid var(--border);border-radius:10px;color:var(--muted);font-size:.8rem}
 .step-label.current{color:var(--cyan);border-color:var(--cyan);background:#35e0d00d}
@@ -306,7 +306,6 @@ h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.08;letter-spacing:-.05em}
   </section>
 </main>
 
-<!-- PAGE OPTIONS -->
 <main id="orderPage" class="page order-page">
   <a class="back-link" href="#accueil">← Retour à l'accueil</a>
   <div class="page-heading">
@@ -382,7 +381,6 @@ h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.08;letter-spacing:-.05em}
   </div>
 </main>
 
-<!-- PAGE FORMULAIRE -->
 <section id="formulaire" class="page form-page">
   <a class="back-link" href="#commande">← Retour aux options</a>
   <div class="page-heading">
@@ -472,7 +470,6 @@ h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.08;letter-spacing:-.05em}
   </form>
 </section>
 
-<!-- PAGE PAIEMENT -->
 <section id="paiement" class="page payment-page">
   <a class="back-link" href="#formulaire">← Retour au formulaire</a>
   <div class="page-heading">
@@ -499,7 +496,6 @@ h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.08;letter-spacing:-.05em}
   </div>
 </section>
 
-<!-- PAGE CONFIDENTIALITÉ -->
 <section id="confidentialite" class="page privacy-page">
   <a class="back-link" href="#accueil">← Retour à l'accueil</a>
   <article class="panel privacy-card">
@@ -556,7 +552,6 @@ h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.08;letter-spacing:-.05em}
 const $ = id => document.getElementById(id);
 $('year').textContent = new Date().getFullYear();
 
-/* Navigation */
 const routes = ['accueil','commande','formulaire','paiement','confidentialite'];
 
 function navigate() {
@@ -585,7 +580,6 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
-/* Options et calcul du prix */
 const quantities = {photos:0,siteVideos:0,socialVideos:0};
 const limits = {photos:10,siteVideos:5,socialVideos:5};
 const prices = {photos:.50,siteVideos:2.5,socialVideos:15};
