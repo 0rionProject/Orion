@@ -741,6 +741,27 @@ function showPayment() {
 $('projectForm').addEventListener('submit',event => {
   event.preventDefault();
   if (!validateCurrentStep()) return;
+
+  const order = calculateTotal();
+  const ids = ['firstName','lastName','email','discord','phone','country','projectName',
+    'projectType','projectDescription','mainGoal','targetAudience','style','brandColors',
+    'budget','deadline'];
+
+  const data = {};
+  ids.forEach(id => { data[id] = $(id) ? $(id).value.trim() : ''; });
+  data.options = order.lines.map(([label, amount]) => `${label} : ${euro(amount)}`).join('\n');
+  data.total = euro(order.total);
+
+  try {
+    await fetch('/api/order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+  } catch (e) {
+    console.error(e);
+  }
+
   showPayment();
   location.hash = 'paiement';
 });
